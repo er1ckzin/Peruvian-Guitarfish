@@ -37,6 +37,30 @@ Característica: Gestión de alertas
     Cuando el personal de fiscalización accede al dashboard.
     Entonces el sistema muestra cero alertas.
     Y comunica que no existen alertas disponibles.
+  @HU04
+  Escenario: AT-HU04-04 - Visualización exclusiva de registros sincronizados
+    Dado que el personal de fiscalización está autorizado.
+    Y existen los siguientes registros:
+      | ID   | Estado                      |
+      | R201 | Sincronizado                |
+      | R202 | Sincronizado                |
+      | R203 | Pendiente de sincronización |
+      | R204 | Pendiente de sincronización |
+    Cuando el personal de fiscalización accede al dashboard.
+    Entonces el sistema muestra únicamente los registros R201 y R202.
+    Y no muestra los registros R203 y R204.
+    Y la cantidad total de alertas visibles es 2.
+    Y todas las alertas visibles son preliminares.
+
+  @HU04
+  Escenario: AT-HU04-05 - Acceso de usuario no autorizado
+    Dado que el usuario tiene el rol de pescador artesanal.
+    Y no dispone de permisos de fiscalización.
+    Cuando intenta acceder al dashboard de fiscalización.
+    Entonces el sistema deniega el acceso.
+    Y muestra un mensaje de acceso no autorizado.
+    Y no permite visualizar las alertas.
+    Y no expone información restringida.
 
   @HU05
   Escenario: AT-HU05-01 – Clasificación válida
